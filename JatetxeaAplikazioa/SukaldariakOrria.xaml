@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:modeloak="clr-namespace:JatetxeaAplikazioa.Modeloak"
+             x:Class="JatetxeaAplikazioa.Bistak.SukaldariakOrria"
+             Title="Sukaldariak">
+
+    <!-- Bi zutabe: ezkerrean zerrenda, eskuinean xehetasunak edo formularioa -->
+    <Grid ColumnDefinitions="360,*" ColumnSpacing="16" Padding="16">
+
+        <!-- ===== EZKERRA: bilatzailea eta zerrenda ===== -->
+        <Grid x:Name="EzkerPanela" Grid.Column="0" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+
+            <Button Grid.Row="0"
+                    Text="← Joan errezetetara"
+                    Style="{StaticResource BigarrenMailakoBotoia}"
+                    Clicked="JoanErrezetetaraSakatuta"
+                    HorizontalOptions="Fill" />
+
+            <!-- Koloreak eskuz jarrita, bestela Windows-en ez zen ondo ikusten -->
+            <SearchBar x:Name="BilaketaKutxa"
+                       Grid.Row="1"
+                       Placeholder="Bilatu sukaldaria..."
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       PlaceholderColor="#666666"
+                       TextChanged="BilaketaAldatuta" />
+
+            <Button Grid.Row="2"
+                    Text="+ Sukaldari berria"
+                    Style="{StaticResource BigarrenMailakoBotoia}"
+                    Clicked="GehituSukaldariaSakatuta" />
+
+            <Border Grid.Row="3" Style="{StaticResource Txartela}" Padding="0">
+                <CollectionView x:Name="SukaldariZerrenda"
+                                SelectionMode="Single"
+                                SelectionChanged="SukaldariaHautatuta">
+
+                    <CollectionView.EmptyView>
+                        <Label Text="Ez da sukaldaririk aurkitu."
+                               Style="{StaticResource Ahula}"
+                               HorizontalTextAlignment="Center"
+                               Margin="0,32" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="modeloak:Sukaldaria">
+                            <VerticalStackLayout Padding="14,10" Spacing="1">
+                                <Label Text="{Binding IzenOsoa}" FontAttributes="Bold" FontSize="15" />
+                                <Label Text="{Binding Espezialitatea}" Style="{StaticResource Ahula}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+        </Grid>
+
+        <!-- ===== ESKUINA: hiru egoera, bakarra ikusten da aldi bakoitzean ===== -->
+        <Border Grid.Column="1" Style="{StaticResource Txartela}" Padding="24">
+            <Grid>
+
+                <!-- 1. Ezer hautatu gabe -->
+                <Label x:Name="OharEtiketa"
+                       Text="Aukeratu sukaldari bat ezkerreko zerrendan."
+                       Style="{StaticResource Ahula}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+
+                <!-- 2. Hautatutako sukaldariaren datuak eta errezetak -->
+                <ScrollView x:Name="XehetasunPanela" IsVisible="False">
+                    <VerticalStackLayout Spacing="16">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding IzenOsoa}" Style="{StaticResource Izenburua}" />
+                            <Label Text="{Binding Herrialdea, StringFormat='Herrialdea: {0}'}" />
+                            <Label Text="{Binding Espezialitatea, StringFormat='Espezialitatea: {0}'}" />
+                        </VerticalStackLayout>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="Editatu datuak"
+                                    Style="{StaticResource BigarrenMailakoBotoia}"
+                                    Clicked="EditatuSukaldariaSakatuta" />
+                            <Button Text="Ezabatu sukaldaria"
+                                    Style="{StaticResource ArriskuBotoia}"
+                                    Clicked="EzabatuSukaldariaSakatuta" />
+                        </HorizontalStackLayout>
+
+                        <BoxView Style="{StaticResource Marra}" />
+
+                        <Label x:Name="ErrezetenIzenburua" Text="Sukaldariaren errezetak (0)" Style="{StaticResource AtalIzenburua}" />
+
+                        <CollectionView x:Name="SukaldariErrezetak" HeightRequest="200" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="modeloak:ErrezetaIkuspegia">
+                                    <Grid Padding="10" ColumnDefinitions="*, Auto">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding Izena}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Azpititulua}" Style="{StaticResource Ahula}" FontSize="12" />
+                                        </VerticalStackLayout>
+                                        <!-- Klik bikoitzarekin errezetaren orrira -->
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="ErrezetaKlikBikoitza" />
+                                        </Grid.GestureRecognizers>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- 3. Sukaldaria sortu edo editatzeko formularioa -->
+                <ScrollView x:Name="FormularioPanela" IsVisible="False">
+                    <VerticalStackLayout Spacing="14" MaximumWidthRequest="560" HorizontalOptions="Start">
+
+                        <Label x:Name="FormIzenburua" Text="Sukaldari berria" Style="{StaticResource Izenburua}" />
+
+                        <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+
+                            <Label Text="Izena *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                            <Entry x:Name="IzenaSarrera" Grid.Column="1" Placeholder="Izena" MaxLength="60"
+                                   TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666"
+                                   TextChanged="FormularioaAldatuta" />
+
+                            <Label Grid.Row="1" Text="Abizenak *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                            <Entry x:Name="AbizenakSarrera" Grid.Row="1" Grid.Column="1" Placeholder="Abizenak" MaxLength="80"
+                                   TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666"
+                                   TextChanged="FormularioaAldatuta" />
+
+                            <Label Grid.Row="2" Text="Herrialdea *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                            <Entry x:Name="HerrialdeaSarrera" Grid.Row="2" Grid.Column="1" Placeholder="Herrialdea" MaxLength="60"
+                                   TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666"
+                                   TextChanged="FormularioaAldatuta" />
+
+                            <Label Grid.Row="3" Text="Espezialitatea *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                            <Entry x:Name="EspezialitateaSarrera" Grid.Row="3" Grid.Column="1" Placeholder="Espezialitatea" MaxLength="100"
+                                   TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666"
+                                   TextChanged="FormularioaAldatuta" />
+                        </Grid>
+
+                        <Label Text="* Bete nahitaezko eremuak gorde ahal izateko" Style="{StaticResource Ahula}" />
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Button x:Name="GordeBotoia" Text="Gorde" Style="{StaticResource BotoiNagusia}"
+                                    IsEnabled="False" Clicked="GordeSukaldariaSakatuta" />
+                            <Button Text="Utzi" Style="{StaticResource BigarrenMailakoBotoia}" Clicked="UtziEdizioaSakatuta" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

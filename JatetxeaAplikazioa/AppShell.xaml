@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:bistak="clr-namespace:JatetxeaAplikazioa.Bistak"
+       x:Class="JatetxeaAplikazioa.AppShell"
+       Title="Errezeten Kudeaketa"
+       FlyoutBehavior="Flyout"
+       Shell.BackgroundColor="{StaticResource Zuria}"
+       Shell.ForegroundColor="{StaticResource Terracota}"
+       Shell.TitleColor="{StaticResource Txokolatea}"
+       FlyoutBackgroundColor="{StaticResource Krema}">
+
+    <!-- Alboko menuko orriak. Route-a GoToAsync("//...") deietan erabiltzen da. -->
+
+    <ShellContent Title="Errezetak"
+                  Route="ErrezetakOrria"
+                  ContentTemplate="{DataTemplate bistak:ErrezetakOrria}" />
+
+    <ShellContent Title="Sukaldariak"
+                  Route="SukaldariakOrria"
+                  ContentTemplate="{DataTemplate bistak:SukaldariakOrria}" />
+</Shell>

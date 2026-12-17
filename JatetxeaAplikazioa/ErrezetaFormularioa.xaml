@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:modeloak="clr-namespace:JatetxeaAplikazioa.Modeloak"
+             x:Class="JatetxeaAplikazioa.Bistak.ErrezetaFormularioa"
+             Title="Errezeta">
+
+    <!-- Formularioa luzea denez, orri osoa korritu daiteke -->
+    <ScrollView>
+        <VerticalStackLayout x:Name="EdukiNagusia" Padding="24" Spacing="18" HorizontalOptions="Center">
+
+            <!-- ========================================================== -->
+            <!-- IZENBURUA ETA AZPIIZENBURUA -->
+            <!-- ========================================================== -->
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="IzenburuEtiketa" Text="Errezeten Alta" Style="{StaticResource Izenburua}" />
+                <Label x:Name="AzpiizenburuEtiketa" Text="Sortu errezeta berria zure bilduma osatzeko" Style="{StaticResource Ahula}" />
+            </VerticalStackLayout>
+
+            <!-- ========================================================== -->
+            <!-- ERREZETAREN DATUAK -->
+            <!-- ========================================================== -->
+            <Border Style="{StaticResource Txartela}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Errezetaren Xehetasunak" Style="{StaticResource AtalIzenburua}" />
+
+                    <Grid ColumnDefinitions="190,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                          RowSpacing="12" ColumnSpacing="12">
+
+                        <!-- Errezetaren izena -->
+                        <Label Text="Errezetaren izena *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                        <Entry x:Name="IzenaSarrera" Grid.Column="1" Placeholder="Idatzi hemen..." MaxLength="100"
+                               TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666"
+                               TextChanged="TestuaAldatuta" />
+
+                        <!-- Sukaldaria -->
+                        <Label Grid.Row="1" Text="Sukaldaria *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                        <Picker x:Name="SukaldariHautatzailea" Grid.Row="1" Grid.Column="1" Title="Aukeratu sukaldaria..."
+                                TextColor="Black" TitleColor="#666666" BackgroundColor="White"
+                                ItemDisplayBinding="{Binding IzenOsoa}"
+                                SelectedIndexChanged="HautatzaileaAldatuta" />
+
+                        <!-- Sukaldaritza mota -->
+                        <Label Grid.Row="2" Text="Sukaldaritza mota *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                        <Picker x:Name="MotaHautatzailea" Grid.Row="2" Grid.Column="1" Title="Aukeratu..."
+                                TextColor="Black" TitleColor="#666666" BackgroundColor="White"
+                                SelectedIndexChanged="HautatzaileaAldatuta" />
+
+                        <!-- Zailtasun maila -->
+                        <Label Grid.Row="3" Text="Zailtasuna *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                        <Picker x:Name="ZailtasunHautatzailea" Grid.Row="3" Grid.Column="1" Title="Aukeratu... (Erraza / Ertaina / Zaila)"
+                                TextColor="Black" TitleColor="#666666" BackgroundColor="White"
+                                SelectedIndexChanged="HautatzaileaAldatuta" />
+
+                        <!-- Prestaketa-denbora minututan -->
+                        <Label Grid.Row="4" Text="Prestaketa-denbora *" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Row="4" Grid.Column="1" Spacing="2">
+                            <HorizontalStackLayout Spacing="10">
+                                <Entry x:Name="DenboraSarrera" Text="30" Keyboard="Numeric" WidthRequest="110" MaxLength="3"
+                                       TextColor="Black" BackgroundColor="White"
+                                       TextChanged="TestuaAldatuta" />
+                                <Label Text="minutu" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <!-- Baliozkotze-errorea denborarentzat -->
+                            <Label x:Name="DenboraErrorea" Text="1 eta 600 minutu bitartekoa izan behar da"
+                                   Style="{StaticResource ErroreEtiketa}" IsVisible="False" />
+                        </VerticalStackLayout>
+
+                        <!-- Balorazioa: - eta + botoiekin, 0,5eko pausoetan -->
+                        <Label Grid.Row="5" Text="Balorazioa (0-10)" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Center" />
+                        <HorizontalStackLayout Grid.Row="5" Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                            <Button Text="-" FontSize="18" WidthRequest="40" HeightRequest="40" Style="{StaticResource BigarrenMailakoBotoia}" Clicked="JaitsiBalorazioaSakatuta" />
+                            <Label x:Name="BalorazioEtiketa" Text="0.0 / 10" TextColor="Black" FontAttributes="Bold" VerticalOptions="Center" WidthRequest="80" HorizontalTextAlignment="Center" />
+                            <Button Text="+" FontSize="18" WidthRequest="40" HeightRequest="40" Style="{StaticResource BigarrenMailakoBotoia}" Clicked="IgoBalorazioaSakatuta" />
+                        </HorizontalStackLayout>
+
+                        <!-- Prestaketa argibideak (lerro anitz) -->
+                        <Label Grid.Row="6" Text="Prestaketa argibideak" Style="{StaticResource EremuEtiketa}" TextColor="Black" VerticalOptions="Start" Margin="0,10,0,0" />
+                        <Editor x:Name="ArgibideakEditorea" Grid.Row="6" Grid.Column="1"
+                                Placeholder="1. Lehen pausoa..." HeightRequest="110" HorizontalOptions="Fill"
+                                TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666"
+                                TextChanged="TestuaAldatuta" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ========================================================== -->
+            <!-- OSAGAIEN KUDEAKETA -->
+            <!-- ========================================================== -->
+            <Border Style="{StaticResource Txartela}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Osagaien Kudeaketa" Style="{StaticResource AtalIzenburua}" />
+
+                    <!-- Osagai berriak eskuz idatzi eta gehitzeko kontrolak -->
+                    <Grid ColumnDefinitions="2.5*,1.2*,1.2*,190" ColumnSpacing="12">
+                        <!-- Osagaiaren izena idazteko eremua -->
+                        <Entry x:Name="OsagaiSarrera" Placeholder="Idatzi osagaia..." VerticalOptions="Center"
+                               TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666" MaxLength="50" />
+
+                        <!-- Kantitatea -->
+                        <Entry x:Name="KantitateSarrera" Grid.Column="1" Placeholder="Kantitatea" Keyboard="Numeric" VerticalOptions="Center"
+                               TextColor="Black" BackgroundColor="White" PlaceholderColor="#666666" />
+
+                        <!-- Unitatea -->
+                        <Picker x:Name="UnitateHautatzailea" Grid.Column="2" Title="Unitatea" VerticalOptions="Center"
+                                TextColor="Black" TitleColor="#666666" BackgroundColor="White" />
+
+                        <!-- Gehitu / Utzi -->
+                        <HorizontalStackLayout Grid.Column="3" Spacing="8" VerticalOptions="Center">
+                            <Button x:Name="GehituLerroaBotoia" Text="Gehitu osagaia" Style="{StaticResource BigarrenMailakoBotoia}"
+                                    Clicked="GehituLerroaSakatuta" />
+                            <Button x:Name="UtziLerroaBotoia" Text="Utzi" Style="{StaticResource BigarrenMailakoBotoia}"
+                                    IsVisible="False" Clicked="UtziLerroaSakatuta" />
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <!-- Osagaiak gehitzerakoan gerta daitezkeen erroreak erakusteko etiketak -->
+                    <Label x:Name="LerroErrorea" Style="{StaticResource ErroreEtiketa}" IsVisible="False" />
+
+                    <!-- Gehitutako osagaien zerrenda-taula -->
+                    <Border Style="{StaticResource Txartela}" Padding="0">
+                        <VerticalStackLayout>
+                            <!-- Taularen goiburua -->
+                            <Grid ColumnDefinitions="2.5*,1.2*,1.2*,190" Padding="14,10" ColumnSpacing="12"
+                                  BackgroundColor="{StaticResource TerracotaLeuna}">
+                                <Label Text="Osagaia" TextColor="Black" FontAttributes="Bold" />
+                                <Label Grid.Column="1" Text="Kantitatea" TextColor="Black" FontAttributes="Bold" />
+                                <Label Grid.Column="2" Text="Unitatea" TextColor="Black" FontAttributes="Bold" />
+                                <Label Grid.Column="3" Text="Ekintzak" TextColor="Black" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                            </Grid>
+
+                            <!-- Lerroak kodetik betetzen dira (BindableLayout) -->
+                            <VerticalStackLayout x:Name="LerroenZerrenda">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="modeloak:OsagaiLerroa">
+                                        <VerticalStackLayout>
+                                            <BoxView Style="{StaticResource Marra}" />
+                                            <Grid ColumnDefinitions="2.5*,1.2*,1.2*,190" Padding="14,8" ColumnSpacing="12">
+                                                <Label Text="{Binding Izena}" TextColor="Black" VerticalOptions="Center" />
+                                                <Label Grid.Column="1" Text="{Binding KantitateTestua}" TextColor="Black" VerticalOptions="Center" />
+                                                <Label Grid.Column="2" Text="{Binding Unitatea}" TextColor="Black" VerticalOptions="Center" />
+                                                <HorizontalStackLayout Grid.Column="3" Spacing="8" HorizontalOptions="Center">
+                                                    <Button Text="Editatu" FontSize="12" Padding="10,4" MinimumHeightRequest="30"
+                                                            Style="{StaticResource BigarrenMailakoBotoia}"
+                                                            Clicked="EditatuLerroaSakatuta" />
+                                                    <Button Text="Ezabatu" FontSize="12" Padding="10,4" MinimumHeightRequest="30"
+                                                            Style="{StaticResource ArriskuBotoia}"
+                                                            Clicked="KenduLerroaSakatuta" />
+                                                </HorizontalStackLayout>
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                            <!-- Zerrenda hutsik dagoenean agertuko den oharra -->
+                            <Label x:Name="LerrorikEzEtiketa"
+                                   Text="Oraindik ez da osagairik gehitu. Gutxienez bat gehitu behar da."
+                                   Style="{StaticResource Ahula}"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,16" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ========================================================== -->
+            <!-- BUKAERAKO BOTOIAK -->
+            <!-- ========================================================== -->
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <!-- Beharrezko eremuen egoera edo abisuak -->
+                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                    <Label x:Name="FaltaEtiketa" Style="{StaticResource ErroreEtiketa}" />
+                    <Label Text="* Bete nahitaezko eremuak gorde ahal izateko" Style="{StaticResource Ahula}" />
+                </VerticalStackLayout>
+
+                <!-- Utzi botoia -->
+                <Button Grid.Column="1" Text="Utzi" Style="{StaticResource BigarrenMailakoBotoia}"
+                        Clicked="UtziSakatuta" />
+
+                <!-- Gorde: desgaituta eremu guztiak ondo bete arte -->
+                <Button x:Name="GordeBotoia" Grid.Column="2" Text="Gorde" Style="{StaticResource BotoiNagusia}"
+                        IsEnabled="False" Clicked="GordeSakatuta" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
